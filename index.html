@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legacy Ranch Debate - Dashboard</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <div class="logo-icon">🎤</div>
+        Legacy Ranch Debate
+      </a>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Dashboard</a></li>
+        <li><a href="/announcements.html">Announcements</a></li>
+        <li><a href="/officers.html">Officers</a></li>
+        <li><a href="/leaderboard.html">Leaderboard</a></li>
+        <li><a href="/calendar.html">Calendar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Legacy Ranch High School</div>
+      <h1>Master the Art of Persuasion</h1>
+      <p>Join a community of critical thinkers, eloquent speakers, and future leaders. Develop your voice and challenge perspectives.</p>
+      <div class="hero-buttons">
+        <a href="/announcements.html" class="btn btn-primary">View Announcements</a>
+        <a href="/leaderboard.html" class="btn btn-secondary">Check Rankings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Content -->
+  <div class="container">
+    <div class="dashboard-grid">
+      <!-- Latest Update -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📢</div>
+          <h2>Latest Update</h2>
+        </div>
+        <div id="latest-announcement">
+          <h3>Welcome to the New Debate Season!</h3>
+          <p>We are excited to start the 2026 debate season at Legacy Ranch High School.</p>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <a href="/announcements.html" class="btn btn-primary">View All Announcements</a>
+        </div>
+      </div>
+
+      <!-- Current Leader -->
+      <div class="card leaderboard-card">
+        <div class="leaderboard-header">
+          <div class="trophy-icon">🏆</div>
+          <div>
+            <div class="leaderboard-title">Current Leader</div>
+          </div>
+        </div>
+        <div class="leaderboard-empty">
+          No rankings yet.
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="margin-top: 3rem;">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1.5rem; color: var(--navy-dark);">Quick Links</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <a href="/officers.html" class="card" style="text-decoration: none; color: inherit;">
+          <div class="card-icon">👥</div>
+          <h3 style="margin-top: 1rem;">Meet Our Officers</h3>
+          <p style="color: var(--gray-medium);">Get to know the leadership team</p>
+        </a>
+        <a href="/leaderboard.html" class="card" style="text-decoration: none; color: inherit;">
+          <div class="card-icon">📊</div>
+          <h3 style="margin-top: 1rem;">View Leaderboard</h3>
+          <p style="color: var(--gray-medium);">Check current rankings and stats</p>
+        </a>
+        <a href="/calendar.html" class="card" style="text-decoration: none; color: inherit;">
+          <div class="card-icon">📅</div>
+          <h3 style="margin-top: 1rem;">Event Calendar</h3>
+          <p style="color: var(--gray-medium);">See upcoming tournaments and meetings</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Officer Portal -->
+  <div class="officer-portal">
+    <button class="portal-trigger" id="portal-trigger">🔐</button>
+  </div>
+
+  <!-- Portal Modal -->
+  <div class="portal-modal" id="portal-modal">
+    <div class="portal-content">
+      <div class="portal-header">
+        <div class="card-icon">🔐</div>
+        <h2>Officer Portal</h2>
+      </div>
+      <p style="color: var(--gray-medium); margin-bottom: 1.5rem;">Enter your passkey to edit content</p>
+      <div class="portal-form">
+        <input type="password" id="passkey-input" class="portal-input" placeholder="Enter passkey to edit...">
+        <button class="btn btn-primary" id="unlock-btn">Unlock</button>
+      </div>
+      <button class="btn btn-secondary" id="portal-close" style="width: 100%; margin-top: 1rem;">Cancel</button>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officers - Legacy Ranch Debate</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <div class="logo-icon">🎤</div>
+        Legacy Ranch Debate
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/announcements.html">Announcements</a></li>
+        <li><a href="/officers.html" class="active">Officers</a></li>
+        <li><a href="/leaderboard.html">Leaderboard</a></li>
+        <li><a href="/calendar.html">Calendar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container">
+    <div class="page-header">
+      <h1>Our Officers</h1>
+      <p>Meet the dedicated leadership team guiding Legacy Ranch Debate to excellence.</p>
+    </div>
+
+    <!-- Add Officer Form (visible when authenticated) -->
+    <div class="card edit-controls" style="margin-bottom: 2rem;">
+      <h3>Add New Officer</h3>
+      <form id="add-officer-form" style="margin-top: 1rem;">
+        <div style="margin-bottom: 1rem;">
+          <input type="text" id="officer-name" placeholder="Officer Name" class="portal-input" style="width: 100%;" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="text" id="officer-role" placeholder="Role (e.g., President, Vice President)" class="portal-input" style="width: 100%;" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <input type="url" id="officer-photo" placeholder="Photo URL (optional)" class="portal-input" style="width: 100%;">
+        </div>
+        <button type="submit" class="btn btn-primary">Add Officer</button>
+      </form>
+    </div>
+
+    <!-- Officers Grid -->
+    <div class="officers-grid" id="officers-container">
+      <!-- Officers will be loaded here -->
+      <p style="text-align: center; color: var(--gray-medium); padding: 3rem;">Loading officers...</p>
+    </div>
+  </div>
+
+  <!-- Officer Portal -->
+  <div class="officer-portal">
+    <button class="portal-trigger" id="portal-trigger">🔐</button>
+  </div>
+
+  <!-- Portal Modal -->
+  <div class="portal-modal" id="portal-modal">
+    <div class="portal-content">
+      <div class="portal-header">
+        <div class="card-icon">🔐</div>
+        <h2>Officer Portal</h2>
+      </div>
+      <p style="color: var(--gray-medium); margin-bottom: 1.5rem;">Enter your passkey to edit content</p>
+      <div class="portal-form">
+        <input type="password" id="passkey-input" class="portal-input" placeholder="Enter passkey to edit...">
+        <button class="btn btn-primary" id="unlock-btn">Unlock</button>
+      </div>
+      <button class="btn btn-secondary" id="portal-close" style="width: 100%; margin-top: 1rem;">Cancel</button>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    // Add officer form handler
+    document.getElementById('add-officer-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('officer-name').value;
+      const role = document.getElementById('officer-role').value;
+      const photo = document.getElementById('officer-photo').value || 'https://via.placeholder.com/280x280?text=Officer';
+      
+        try {
+            const response = await fetch('https://legacy-ranch-debat.pages.dev/api/officers', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ name, role, photo }),
+            });
+
+        
+        if (response.ok) {
+          showNotification('Officer added!', 'success');
+          document.getElementById('officer-name').value = '';
+          document.getElementById('officer-role').value = '';
+          document.getElementById('officer-photo').value = '';
+          loadOfficers();
+        } else {
+          showNotification('Failed to add officer', 'error');
+        }
+      } catch (error) {
+        console.error('Error adding officer:', error);
+        showNotification('Error adding officer', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements - Legacy Ranch Debate</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <div class="logo-icon">🎤</div>
+        Legacy Ranch Debate
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/announcements.html" class="active">Announcements</a></li>
+        <li><a href="/officers.html">Officers</a></li>
+        <li><a href="/leaderboard.html">Leaderboard</a></li>
+        <li><a href="/calendar.html">Calendar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container">
+    <div class="page-header">
+      <h1>Announcements</h1>
+      <p>Stay updated with the latest news, tournament results, and team meetings.</p>
+    </div>
+
+    <!-- Add Announcement Form (visible when authenticated) -->
+    <div class="card edit-controls" style="margin-bottom: 2rem;">
+      <h3>Add New Announcement</h3>
+      <form id="add-announcement-form" style="margin-top: 1rem;">
+        <div style="margin-bottom: 1rem;">
+          <input type="text" id="announcement-title" placeholder="Announcement Title" class="portal-input" style="width: 100%;" required>
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <textarea id="announcement-body" placeholder="Announcement content..." class="portal-input" style="width: 100%; min-height: 120px; resize: vertical;" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Post Announcement</button>
+      </form>
+    </div>
+
+    <!-- Announcements Container -->
+    <div id="announcements-container">
+      <!-- Announcements will be loaded here -->
+      <div class="announcement">
+        <div class="announcement-meta">
+          <span>📅 2026-02-10T01:25:04.037Z</span>
+          <span>• Posted by President</span>
+        </div>
+        <h3 class="announcement-title">Welcome to the New Debate Season!</h3>
+        <h3>Welcome!</h3>
+        <div class="announcement-body">We are excited to start the 2026 debate season at Legacy Ranch High School.</div>
+        <span class="announcement-tag">#news</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Officer Portal -->
+  <div class="officer-portal">
+    <button class="portal-trigger" id="portal-trigger">🔐</button>
+  </div>
+
+  <!-- Portal Modal -->
+  <div class="portal-modal" id="portal-modal">
+    <div class="portal-content">
+      <div class="portal-header">
+        <div class="card-icon">🔐</div>
+        <h2>Officer Portal</h2>
+      </div>
+      <p style="color: var(--gray-medium); margin-bottom: 1.5rem;">Enter your passkey to edit content</p>
+      <div class="portal-form">
+        <input type="password" id="passkey-input" class="portal-input" placeholder="Enter passkey to edit...">
+        <button class="btn btn-primary" id="unlock-btn">Unlock</button>
+      </div>
+      <button class="btn btn-secondary" id="portal-close" style="width: 100%; margin-top: 1rem;">Cancel</button>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    // Add announcement form handler
+    document.getElementById('add-announcement-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const title = document.getElementById('announcement-title').value;
+      const body = document.getElementById('announcement-body').value;
+      
+      try {
+          const response = await fetch('https://legacy-ranch-debat.pages.dev/api/announcements', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ title, body }),
+        });
+        
+        if (response.ok) {
+          showNotification('Announcement posted!', 'success');
+          document.getElementById('announcement-title').value = '';
+          document.getElementById('announcement-body').value = '';
+          loadAnnouncements();
+        } else {
+          showNotification('Failed to post announcement', 'error');
+        }
+      } catch (error) {
+        console.error('Error posting announcement:', error);
+        showNotification('Error posting announcement', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

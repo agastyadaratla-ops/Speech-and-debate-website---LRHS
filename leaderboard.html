@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard - Legacy Ranch Debate</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <div class="logo-icon">🎤</div>
+        Legacy Ranch Debate
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/announcements.html">Announcements</a></li>
+        <li><a href="/officers.html">Officers</a></li>
+        <li><a href="/leaderboard.html" class="active">Leaderboard</a></li>
+        <li><a href="/calendar.html">Calendar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container">
+    <div class="page-header">
+      <h1>Leaderboard</h1>
+      <p>Track performance, rankings, and achievements across our debate team.</p>
+    </div>
+
+    <!-- Instructions for officers -->
+    <div class="card" style="margin-bottom: 2rem; background: #FFF9E6; border-left: 4px solid var(--accent-gold);">
+      <h3 style="margin-bottom: 0.5rem;">📊 How to Update the Leaderboard</h3>
+      <p style="color: var(--gray-dark); line-height: 1.6;">
+        The leaderboard is powered by Google Sheets. To update rankings:
+      </p>
+      <ol style="margin: 1rem 0 0 1.5rem; line-height: 1.8;">
+        <li>Create a Google Sheet with student names, ranks, and points</li>
+        <li>Go to <strong>File → Share → Publish to web</strong></li>
+        <li>Choose <strong>Embed</strong> and copy the iframe code</li>
+        <li>Replace the embed URL in the code below with your sheet's URL</li>
+      </ol>
+    </div>
+
+    <!-- Google Sheets Embed -->
+    <div style="background: var(--white); border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-sm);">
+      <!-- Replace this URL with your actual Google Sheets embed URL -->
+      <iframe 
+        class="leaderboard-embed"
+        src="https://docs.google.com/spreadsheets/d/e/YOUR_SHEET_ID/pubhtml?widget=true&amp;headers=false"
+        title="Debate Team Leaderboard">
+      </iframe>
+      
+      <!-- Fallback message if no embed is configured -->
+      <div style="text-align: center; padding: 3rem;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🏆</div>
+        <h3 style="color: var(--gray-medium); margin-bottom: 0.5rem;">Leaderboard Coming Soon</h3>
+        <p style="color: var(--gray-medium);">
+          Officers: Update the iframe src above with your Google Sheets embed URL
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Officer Portal -->
+  <div class="officer-portal">
+    <button class="portal-trigger" id="portal-trigger">🔐</button>
+  </div>
+
+  <!-- Portal Modal -->
+  <div class="portal-modal" id="portal-modal">
+    <div class="portal-content">
+      <div class="portal-header">
+        <div class="card-icon">🔐</div>
+        <h2>Officer Portal</h2>
+      </div>
+      <p style="color: var(--gray-medium); margin-bottom: 1.5rem;">Enter your passkey to edit content</p>
+      <div class="portal-form">
+        <input type="password" id="passkey-input" class="portal-input" placeholder="Enter passkey to edit...">
+        <button class="btn btn-primary" id="unlock-btn">Unlock</button>
+      </div>
+      <button class="btn btn-secondary" id="portal-close" style="width: 100%; margin-top: 1rem;">Cancel</button>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
